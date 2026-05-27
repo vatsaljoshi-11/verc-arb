@@ -1,0 +1,83 @@
+project:
+  name: VECM-ARB
+  environment: research
+  random_seed: 42
+
+market:
+  exchange: binance
+  base_url: https://api.binance.com
+  websocket_url: wss://stream.binance.com:9443/stream
+  symbols:
+    - BTCUSDT
+    - ETHUSDT
+    - SOLUSDT
+    - BNBUSDT
+    - XRPUSDT
+  interval: 1h
+  quote_asset: USDT
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  start: "2022-01-01"
+  end: null
+  request_limit: 1000
+  max_retries: 5
+  retry_backoff_seconds: 1.5
+
+research:
+  johansen_det_order: 0
+  johansen_k_ar_diff: 1
+  coint_significance_level: 0.05
+  vecm_lags: 1
+  rolling_window: 480
+  zscore_window: 96
+  entry_z: 2.25
+  exit_z: 0.25
+  debounce_bars: 2
+  min_holding_bars: 8
+  cooldown_bars: 8
+  max_holding_bars: 96
+  max_adf_pvalue: 0.60
+  min_beta_stability: 0.25
+
+risk:
+  target_annual_vol: 0.14
+  max_leverage: 0.85
+  max_position_weight: 0.28
+  volatility_lookback: 96
+  beta_neutrality_tolerance: 0.05
+  max_drawdown_kill: -0.18
+
+execution:
+  maker_fee_bps: 2.0
+  taker_fee_bps: 5.0
+  taker_probability: 0.65
+  base_spread_bps: 2.0
+  base_slippage_bps: 1.0
+  volatility_slippage_multiplier: 275.0
+  spread_widening_multiplier: 250.0
+  latency_ms: 250
+  latency_vol_multiplier: 60.0
+  impact_coefficient: 0.16
+  max_participation_rate: 0.015
+  min_fill_ratio: 0.30
+  queue_fill_decay: 8.0
+  bar_volume_fraction_of_daily: 0.0416666667
+  daily_volume_usd:
+    BTCUSDT: 12000000000
+    ETHUSDT: 7000000000
+    SOLUSDT: 1600000000
+    BNBUSDT: 650000000
+    XRPUSDT: 1200000000
+
+distributed:
+  redis_url: redis://localhost:6379/0
+  market_channel: vecm_arb.market
+  signal_channel: vecm_arb.signals
+  portfolio_channel: vecm_arb.portfolio
+  zmq_pub_endpoint: tcp://127.0.0.1:5557
+
+backtest:
+  initial_capital: 1000000
+  bars_per_year: 8760

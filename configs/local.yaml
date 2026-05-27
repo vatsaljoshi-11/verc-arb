@@ -1,0 +1,9 @@
+# Override file for local experiments. Values here are intentionally minimal;
+# load_config merges them over configs/default.yaml.
+market:
+  interval: 1h
+
+research:
+  rolling_window: 360
+  zscore_window: 72
+
